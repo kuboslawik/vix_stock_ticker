@@ -2,7 +2,6 @@
 #include "WifiAndTime.h"
 
 // Network libraries
-#include <WiFi.h>
 #include <WiFiManager.h>
 #include <time.h>
 

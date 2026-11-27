@@ -1,5 +1,4 @@
-#ifndef HEADER_H
-#define HEADER_H
+#pragma once
 
 #include <Arduino.h>
 
@@ -18,6 +17,9 @@ PINOUT ESP32 -> BUTTON
   LEG1 -> GND
   LEG2 -> D13
 **************/
+
+// Debug mode toggle
+// #define DEBUG_MODE
 
 // Debug functions
 #ifdef DEBUG_MODE
@@ -43,5 +45,3 @@ struct VixState {
 };
 
 extern VixState vixState;
-
-#endif

@@ -1,6 +1,4 @@
-#ifndef WIFIANDTIME_H
-#define WIFIANDTIME_H
+#pragma once
+#include <WiFi.h>
 
 bool setupWifiAndTime();
-
-#endif

@@ -1,16 +1,17 @@
 // My libs
-#include "header.h"
-#include "LCD.h"
-#include "WifiAndTime.h"
+#include "src/header.h"
+#include "src/LCD.h"
+#include "src/WifiAndTime.h"
 
 // Network libraries
 #include <HTTPClient.h>
 #include <ArduinoJson.h>
 
+// VIX state variable
 VixState vixState = {"0.00%", "0.00", "0.00", "0.00", "0.00", 10, true, false};
 
 // Site to get data
-String tickerDataPath = "https://www.plus500.com/pl/api/LiveData/FeedUpdate?instrumentID=3468";
+String tickerDataPath = "<stock_api>";
 
 // Internal timer
 unsigned long vixTimer = 0;
@@ -34,7 +35,7 @@ void getVix(){
       HTTPClient http;
 
       http.begin(tickerDataPath.c_str());
-      http.addHeader("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/75.0.3770.142 Safari/537.36");
+      http.addHeader("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36");
       
       int httpResponseCode = http.GET();
 
@@ -54,11 +55,11 @@ void getVix(){
           return;
         }
 
-        vixState.buyPrice  = String(payloadJSON["BuyPrice"].as<float>(), 2);
-        vixState.sellPrice = String(payloadJSON["SellPrice"].as<float>(), 2);
-        vixState.change    = String(payloadJSON["ChangePercent"].as<float>(), 2);
-        vixState.highPrice = String(payloadJSON["HighPrice"].as<float>(), 2);
-        vixState.lowPrice  = String(payloadJSON["LowPrice"].as<float>(), 2);
+        vixState.buyPrice  = String(payloadJSON["real_time_quotes"][0]["last"].as<float>(), 2);
+        vixState.sellPrice = String((payloadJSON["real_time_quotes"][0]["last"].as<float>()) - 0.19, 2);
+        vixState.change    = String(((payloadJSON["real_time_quotes"][0]["last"].as<float>() - payloadJSON["real_time_quotes"][0]["prev_close"].as<float>()) / payloadJSON["real_time_quotes"][0]["prev_close"].as<float>())*100, 2) + "%";
+        vixState.highPrice = String(payloadJSON["real_time_quotes"][0]["high"].as<float>(), 2);
+        vixState.lowPrice  = String(payloadJSON["real_time_quotes"][0]["low"].as<float>(), 2);
 
         updateLCD();
       }
